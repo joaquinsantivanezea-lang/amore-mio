@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Amor 💗</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- AUDIO SYSTEM -->
+    <audio id="music-login" preload="auto">
+        <source src="assets/music/musica_login.mp3" type="audio/mpeg">
+        <source src="assets/music/musica_login.ogg" type="audio/ogg">
+    </audio>
+    
+    <audio id="music-main" preload="auto">
+        <source src="assets/music/musica_main.mp3" type="audio/mpeg">
+        <source src="assets/music/musica_main.ogg" type="audio/ogg">
+    </audio>
+    
+    <!-- PARTICLES & BACKGROUND MAGIC -->
+    <div id="particles-container"></div>
+    <div id="mouse-particles"></div>
+    
+    <!-- CURSOR CUSTOM -->
+    <div id="custom-cursor"></div>
+    
+    <!-- LOGIN SCREEN -->
+    <section id="login-screen" class="login-screen active">
+        <div class="login-container">
+            <!-- Background cinematográfico -->
+            <div class="login-bg"></div>
+            
+            <!-- Content -->
+            <div class="login-content">
+                <div class="login-header">
+                    <h1 class="login-title">✨ Mi Amor ✨</h1>
+                    <p class="login-subtitle">Un mundo solo para nosotros</p>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" class="login-form">
+                    <div class="input-group">
+                        <label for="username">Usuario</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="input-field" 
+                            placeholder="¿Quién eres?" 
+                            autocomplete="off"
+                        >
+                        <div class="input-glow"></div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Contraseña</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            class="input-field" 
+                            placeholder="Tu secreto..." 
+                            autocomplete="off"
+                        >
+                        <div class="input-glow"></div>
+                    </div>
+                    
+                    <button type="submit" class="login-btn">
+                        <span class="btn-text">Entrar</span>
+                        <span class="btn-glow"></span>
+                    </button>
+                </form>
+                
+                <!-- Hints Button -->
+                <button id="hints-btn" class="hints-btn">¿Necesitas pistas? 👀</button>
+                
+                <!-- Hints Modal -->
+                <div id="hints-modal" class="hints-modal">
+                    <div class="hints-content">
+                        <button id="close-hints" class="close-btn">✕</button>
+                        
+                        <h2 class="hints-title">💌 Pistas para ti</h2>
+                        
+                        <div class="hints-section">
+                            <h3>🔑 Usuario</h3>
+                            <div class="hints-list">
+                                <div class="hint-item" data-hint="1">
+                                    <span class="hint-number">1</span>
+                                    <span class="hint-text">Es el apodo más dulce del mundo 🥺</span>
+                                </div>
+                                <div class="hint-item" data-hint="2">
+                                    <span class="hint-number">2</span>
+                                    <span class="hint-text">Tu pudín favorito…</span>
+                                </div>
+                                <div class="hint-item" data-hint="3">
+                                    <span class="hint-number">3</span>
+                                    <span class="hint-text">PUDIN DE ALIM</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hints-section">
+                            <h3>🔐 Contraseña</h3>
+                            <div class="hints-list">
+                                <div class="hint-item" data-hint="4">
+                                    <span class="hint-number">1</span>
+                                    <span class="hint-text">Es alguien muy especial…</span>
+                                </div>
+                                <div class="hint-item" data-hint="5">
+                                    <span class="hint-number">2</span>
+                                    <span class="hint-text">La niña más hermosa…</span>
+                                </div>
+                                <div class="hint-item" data-hint="6">
+                                    <span class="hint-number">3</span>
+                                    <span class="hint-text">La mujer de mi PUDIN</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- MAIN EXPERIENCE -->
+    <section id="main-screen" class="main-screen">
+        <!-- Background cinematográfico -->
+        <div class="main-bg"></div>
+        
+        <!-- FLOATING STICKER - Foto pequeña -->
+        <div class="floating-sticker">
+            <img src="assets/images/foto_1.jpeg" alt="Mi yo pequeño" class="sticker-img">
+        </div>
+        
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            
+            <!-- MAIN MESSAGE -->
+            <section class="message-section">
+                <h1 class="main-message">
+                    AMOR ¿PENSASTE QUE ME OLVIDÉ DE TI?
+                </h1>
+                
+                <!-- INTERACTION BUTTONS -->
+                <div class="response-buttons">
+                    <button class="response-btn si-btn">
+                        SI 😔
+                    </button>
+                    <button class="response-btn no-btn">
+                        NO 🥺
+                    </button>
+                </div>
+                
+                <!-- RESPONSE MESSAGE -->
+                <div id="response-message" class="response-message hidden"></div>
+            </section>
+            
+            <!-- ROMANTIC LETTER -->
+            <section class="letter-section hidden">
+                <div class="letter-container">
+                    <div class="letter-header">
+                        <span class="letter-icon">💌</span>
+                        <h2>Mi carta para ti</h2>
+                    </div>
+                    
+                    <div id="letter-content" class="letter-content">
+                        <!-- Text will be typed here -->
+                    </div>
+                    
+                    <div class="letter-footer">
+                        <span class="footer-decoration">✨</span>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- GALLERY SECTION -->
+            <section class="gallery-section hidden">
+                <h2 class="gallery-title">Nuestros momentos ✨</h2>
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                        <img src="assets/images/foto_2.jpeg" alt="Nosotros" class="gallery-img">
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/foto_3.jpeg" alt="Nosotros" class="gallery-img">
+                    </div>
+                </div>
+            </section>
+            
+            <!-- ANIMATED GIFS -->
+            <div class="gifs-container">
+                <div class="gif-sticker hello-kitty">
+                    <img src="assets/gifs/hello_kitty_GIF.gif" alt="Hello Kitty">
+                </div>
+                <div class="gif-sticker sanrio">
+                    <img src="assets/gifs/sanrio_GIF.gif" alt="Sanrio">
+                </div>
+                <div class="gif-sticker kuromi">
+                    <img src="assets/gifs/Devil_Kuromi_GIF.gif" alt="Kuromi">
+                </div>
+            </div>
+        </div>
+        
+        <!-- FLOATING HEARTS -->
+        <div id="hearts-container"></div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
